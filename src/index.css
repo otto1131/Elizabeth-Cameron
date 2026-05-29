@@ -1,0 +1,71 @@
+/* src/index.css */
+@import "tailwindcss";
+
+@theme {
+  /* 🌤️ Dreamy Sky Palette - Elizabeth Cameron */
+  --color-sky-blue: #87CEEB;        /* Primary background/header */
+  --color-sunny-yellow: #FFD700;    /* CTAs, highlights */
+  --color-mint-green: #98D8C8;      /* Secondary accents */
+  --color-coral-pink: #FFB6C1;      /* Hover states, interactive */
+  --color-warm-beige: #F5E6D3;      /* Cards, section backgrounds */
+  --color-crisp-white: #FFFFFF;     /* Text, clean spaces */
+  
+  /* ✨ Extended palette for flexibility */
+  --color-sky-blue-light: #CFECF7;
+  --color-sunny-yellow-soft: #F4E8A0;
+  --color-mint-green-light: #B8E8DC;
+  --color-coral-pink-soft: #FFD1DC;
+  
+  /* Typography */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Merriweather', Georgia, serif;
+  
+  /* Spacing & Radius */
+  --radius-xl: 1.5rem;
+  --radius-2xl: 2rem;
+  
+  /* Shadows */
+  --shadow-soft: 0 4px 20px rgba(135, 206, 235, 0.15);
+  --shadow-hover: 0 8px 30px rgba(255, 215, 0, 0.2);
+}
+
+/* Base styles */
+@layer base {
+  * {
+    @apply scroll-smooth;
+  }
+  
+  body {
+    @apply font-sans bg-sky-blue text-crisp-white antialiased;
+  }
+  
+  h1, h2, h3, h4 {
+    @apply font-serif font-bold;
+  }
+  
+  a {
+    @apply transition-colors duration-200;
+  }
+}
+
+/* Custom utilities */
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-sunny-yellow to-coral-pink bg-clip-text text-transparent;
+  }
+  
+  .card-glow {
+    @apply bg-warm-beige/90 backdrop-blur-sm border border-crisp-white/20 shadow-soft;
+  }
+  
+  .btn-primary {
+    @apply bg-sunny-yellow text-gray-900 font-semibold px-6 py-3 rounded-full 
+           hover:bg-sunny-yellow/90 hover:shadow-hover hover:-translate-y-0.5 
+           transition-all duration-300;
+  }
+  
+  .btn-secondary {
+    @apply bg-mint-green text-gray-900 font-medium px-5 py-2.5 rounded-full 
+           hover:bg-mint-green-light hover:shadow-soft transition-all duration-300;
+  }
+}
